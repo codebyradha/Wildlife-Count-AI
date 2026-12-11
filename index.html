@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wildlife Counts AI | Wildlife Conservation</title>
+
+    <meta name="description" content="Wildlife Counts AI - An AI-powered wildlife image classification system for conservation awareness.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <!-- Teachable Machine Image Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>Wildlife Counts <strong>AI</strong></span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#classifier">AI Classifier</a>
+            <a href="#species">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#classifier" class="nav-button">Try AI <span>→</span></a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-tag">ARTIFICIAL INTELLIGENCE FOR NATURE</span>
+
+            <h1>
+                Protect Wildlife.<br>
+                <span>Preserve Nature.</span>
+            </h1>
+
+            <p>
+                An AI-powered wildlife image classification system
+                designed to identify wildlife categories and support
+                conservation awareness.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#classifier" class="primary-btn">
+                    Explore AI Classifier →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="live-dot"></span>
+                Powered by Google Teachable Machine
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-icon">🐘</div>
+            <h2>5</h2>
+            <p>Target Wildlife Species</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <h2>8</h2>
+            <p>Classification Categories</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🖼️</div>
+            <h2>400</h2>
+            <p>Dataset Images*</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🌱</div>
+            <h2>1</h2>
+            <p>Conservation Goal</p>
+        </div>
+    </section>
+
+
+    <!-- CLASSIFIER SECTION -->
+    <main>
+
+        <section class="classifier-section" id="classifier">
+
+            <div class="section-heading">
+                <span class="section-tag">AI IMAGE ANALYSIS</span>
+
+                <h2>Wildlife Image Classifier</h2>
+
+                <p>
+                    Upload a wildlife photograph and let the trained
+                    AI model predict its most likely category.
+                </p>
+            </div>
+
+
+            <!-- MODEL STATUS -->
+            <div class="model-status" id="modelStatus">
+                <span class="status-indicator" id="statusIndicator"></span>
+
+                <span id="statusText">
+                    Loading AI model. Please wait...
+                </span>
+            </div>
+
+
+            <div class="classifier-container">
+
+                <!-- UPLOAD PANEL -->
+                <div class="upload-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-number">01</span>
+                            <h3>Upload Photograph</h3>
+                        </div>
+
+                        <span class="panel-icon">📷</span>
+                    </div>
+
+                    <label for="imageInput" class="upload-area" id="uploadArea">
+
+                        <div class="upload-content" id="uploadContent">
+                            <div class="upload-icon">📁</div>
+
+                            <h3>Choose Wildlife Image</h3>
+
+                            <p>
+                                Click here to select an image
+                                from your device.
+                            </p>
+
+                            <span class="browse-btn">Browse Files</span>
+
+                            <small>Supported formats: JPG, JPEG, PNG</small>
+                        </div>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <div class="preview-container" id="previewContainer">
+
+                        <div class="preview-heading">
+                            <span>Image Preview</span>
+                            <button id="removeButton" type="button">
+                                Remove ✕
+                            </button>
+                        </div>
+
+                        <img id="imagePreview" alt="Uploaded wildlife preview">
+
+                        <p id="fileName"></p>
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="analyze-btn"
+                        id="analyzeButton"
+                        disabled
+                    >
+                        <span>🔍</span> Analyse Wildlife Image
+                    </button>
+
+                    <p class="upload-hint">
+                        Upload one image at a time for classification.
+                    </p>
+
+                </div>
+
+
+                <!-- RESULTS PANEL -->
+                <div class="result-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-number">02</span>
+                            <h3>AI Prediction Result</h3>
+                        </div>
+
+                        <span class="panel-icon">🤖</span>
+                    </div>
+
+
+                    <div class="empty-result" id="emptyResult">
+
+                        <div class="empty-icon">🌳</div>
+
+                        <h3>Waiting for Image</h3>
+
+                        <p>
+                            Upload a wildlife photograph and click
+                            the analyse button to view the AI prediction.
+                        </p>
+
+                    </div>
+
+
+                    <div class="prediction-result" id="predictionResult">
+
+                        <div class="result-label">
+                            MOST LIKELY CATEGORY
+                        </div>
+
+                        <div class="prediction-icon" id="predictionIcon">
+                            🐾
+                        </div>
+
+                        <h2 id="predictionLabel">Wildlife</h2>
+
+                        <div class="confidence-box">
+                            <span>Model Confidence</span>
+
+                            <strong id="confidenceValue">0%</strong>
+                        </div>
+
+                        <div class="confidence-track">
+                            <div
+                                class="confidence-fill"
+                                id="confidenceBar"
+                            ></div>
+                        </div>
+
+                        <p class="prediction-message" id="predictionMessage">
+                            Prediction completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROBABILITY SECTION -->
+            <div class="probability-section" id="probabilitySection">
+
+                <div class="probability-heading">
+                    <div>
+                        <span class="section-tag">MODEL OUTPUT</span>
+                        <h3>Class Probability Scores</h3>
+                    </div>
+                </div>
+
+                <p class="probability-description">
+                    These values show the model's confidence scores
+                    for each trained category. They are not animal counts.
+                </p>
+
+                <div id="probabilityList" class="probability-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIES SECTION -->
+        <section class="species-section" id="species">
+
+            <div class="section-heading">
+                <span class="section-tag">TRAINED CATEGORIES</span>
+
+                <h2>Wildlife Classification Categories</h2>
+
+                <p>
+                    The model has eight classes, including five
+                    target wildlife species and three additional categories.
+                </p>
+            </div>
+
+
+            <div class="species-grid">
+
+                <div class="species-card">
+                    <div class="species-image">🐘</div>
+                    <h3>Elephant</h3>
+                    <p>Asian Elephant</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🦌</div>
+                    <h3>Deer</h3>
+                    <p>Spotted Deer (Chital)</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🐅</div>
+                    <h3>Tiger</h3>
+                    <p>Bengal Tiger</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🐆</div>
+                    <h3>Leopard</h3>
+                    <p>Indian Leopard</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🐗</div>
+                    <h3>Wild Boar</h3>
+                    <p>Indian Wild Boar</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🌲</div>
+                    <h3>No Animal</h3>
+                    <p>Wildlife Environment Without Animals</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🦌🐘</div>
+                    <h3>Mixed Wildlife</h3>
+                    <p>Photographs containing multiple animals</p>
+                </div>
+
+                <div class="species-card">
+                    <div class="species-image">🦚</div>
+                    <h3>Other / Unknown</h3>
+                    <p>Other animals or unrelated scenes</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="process-section">
+
+            <div class="section-heading">
+                <span class="section-tag">WORKING PROCESS</span>
+                <h2>How Wildlife Counts AI Works</h2>
+            </div>
+
+            <div class="process-grid">
+
+                <div class="process-card">
+                    <div class="process-icon">📤</div>
+                    <h3>01. Upload</h3>
+                    <p>
+                        Select a wildlife photograph from your device.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-icon">🧠</div>
+                    <h3>02. Analyse</h3>
+                    <p>
+                        The Teachable Machine model analyses the
+                        uploaded photograph.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-icon">📊</div>
+                    <h3>03. Predict</h3>
+                    <p>
+                        The model generates category predictions
+                        and confidence scores.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-icon">🌍</div>
+                    <h3>04. Awareness</h3>
+                    <p>
+                        Use image classification to support
+                        wildlife conservation awareness.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-tag">ABOUT THE PROJECT</span>
+
+                <h2>Technology for Wildlife Conservation</h2>
+
+                <p>
+                    Wildlife Counts AI is an image classification
+                    project developed using Google Teachable Machine.
+                    It uses supervised machine learning to classify
+                    uploaded photographs into predefined wildlife categories.
+                </p>
+
+                <p>
+                    The project aims to demonstrate how artificial
+                    intelligence can contribute to environmental
+                    awareness and wildlife conservation initiatives.
+                </p>
+
+                <div class="limitations">
+                    <h3>Important Model Limitations</h3>
+
+                    <ul>
+                        <li>
+                            The model classifies the entire image into
+                            a predicted category.
+                        </li>
+
+                        <li>
+                            It does not detect individual animals
+                            or draw bounding boxes.
+                        </li>
+
+                        <li>
+                            It cannot count the number of animals
+                            in a photograph.
+                        </li>
+
+                        <li>
+                            Mixed Wildlife indicates a mixed scene,
+                            not the identities or counts of each species.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            🌿 Wildlife Counts AI
+        </div>
+
+        <p>
+            Artificial Intelligence for Wildlife Conservation
+        </p>
+
+        <p class="copyright">
+            © 2026 Wildlife Counts AI. MCA Academic Project.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Your latest Teachable Machine model URL
+        const MODEL_URL =
+            "https://teachablemachine.withgoogle.com/models/YvIn4w6Lp/";
+
+
+        // HTML elements
+        const imageInput = document.getElementById("imageInput");
+        const imagePreview = document.getElementById("imagePreview");
+        const previewContainer = document.getElementById("previewContainer");
+        const uploadContent = document.getElementById("uploadContent");
+        const uploadArea = document.getElementById("uploadArea");
+
+        const analyzeButton = document.getElementById("analyzeButton");
+        const removeButton = document.getElementById("removeButton");
+
+        const modelStatus = document.getElementById("modelStatus");
+        const statusText = document.getElementById("statusText");
+        const statusIndicator = document.getElementById("statusIndicator");
+
+        const emptyResult = document.getElementById("emptyResult");
+        const predictionResult = document.getElementById("predictionResult");
+
+        const predictionLabel = document.getElementById("predictionLabel");
+        const confidenceValue = document.getElementById("confidenceValue");
+        const confidenceBar = document.getElementById("confidenceBar");
+        const predictionIcon = document.getElementById("predictionIcon");
+        const predictionMessage = document.getElementById("predictionMessage");
+
+        const probabilityList = document.getElementById("probabilityList");
+        const probabilitySection = document.getElementById("probabilitySection");
+
+
+        // Application variables
+        let model = null;
+        let selectedImageURL = null;
+        let isModelReady = false;
+
+
+        // Category icons
+        const categoryIcons = {
+            "Elephant": "🐘",
+            "Deer": "🦌",
+            "Tiger": "🐅",
+            "Leopard": "🐆",
+            "Wild_Boar": "🐗",
+            "No_Animal": "🌲",
+            "Mixed_Wildlife": "🦌🐘",
+            "Other_Unknown": "🐾"
+        };
+
+
+        // Display-friendly category names
+        function formatLabel(label) {
+
+            const names = {
+                "Wild_Boar": "Wild Boar",
+                "No_Animal": "No Animal",
+                "Mixed_Wildlife": "Mixed Wildlife",
+                "Other_Unknown": "Other / Unknown"
+            };
+
+            return names[label] || label.replaceAll("_", " ");
+        }
+
+
+        // Update model status
+        function setStatus(message, type) {
+
+            statusText.textContent = message;
+
+            modelStatus.className = "model-status " + type;
+            statusIndicator.className = "status-indicator " + type;
+        }
+
+
+        // Load Teachable Machine model
+        async function loadModel() {
+
+            try {
+
+                setStatus("Loading AI model...", "loading");
+
+                if (typeof tmImage === "undefined") {
+                    throw new Error(
+                        "Teachable Machine library could not load. Check your internet connection."
+                    );
+                }
+
+                model = await tmImage.load(
+                    MODEL_URL + "model.json",
+                    MODEL_URL + "metadata.json"
+                );
+
+                if (!model || model.getTotalClasses() === 0) {
+                    throw new Error("The model contains no classes.");
+                }
+
+                isModelReady = true;
+
+                setStatus(
+                    "AI model loaded successfully! Ready to classify images.",
+                    "success"
+                );
+
+                analyzeButton.disabled = !selectedImageURL;
+
+                console.log(
+                    "Model loaded successfully."
+                );
+
+                console.log(
+                    "Model classes:",
+                    model.getClassLabels()
+                );
+
+            } catch (error) {
+
+                console.error("Model loading error:", error);
+
+                isModelReady = false;
+
+                setStatus(
+                    "Unable to load AI model. " + error.message,
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // Select image
+        imageInput.addEventListener("change", function(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+
+                alert("Please select a JPG, PNG or WEBP image.");
+
+                imageInput.value = "";
+                return;
+
+            }
+
+            if (selectedImageURL) {
+                URL.revokeObjectURL(selectedImageURL);
+            }
+
+            selectedImageURL = URL.createObjectURL(file);
+
+            imagePreview.onload = function() {
+
+                previewContainer.style.display = "block";
+                uploadContent.style.display = "none";
+
+                document.getElementById("fileName").textContent =
+                    file.name;
+
+                analyzeButton.disabled = !isModelReady;
+
+                resetPrediction();
+
+            };
+
+            imagePreview.onerror = function() {
+
+                alert("Unable to display this image. Please try another.");
+
+                resetImage();
+
+            };
+
+            imagePreview.src = selectedImageURL;
+
+        });
+
+
+        // Reset prediction area
+        function resetPrediction() {
+
+            emptyResult.style.display = "flex";
+            predictionResult.style.display = "none";
+            probabilitySection.style.display = "none";
+
+        }
+
+
+        // Reset image
+        function resetImage() {
+
+            if (selectedImageURL) {
+                URL.revokeObjectURL(selectedImageURL);
+                selectedImageURL = null;
+            }
+
+            imageInput.value = "";
+            imagePreview.removeAttribute("src");
+
+            previewContainer.style.display = "none";
+            uploadContent.style.display = "flex";
+
+            analyzeButton.disabled = true;
+
+            resetPrediction();
+
+        }
+
+
+        // Remove selected image
+        removeButton.addEventListener("click", resetImage);
+
+
+        // Predict image
+        async function predictImage() {
+
+            if (!model || !isModelReady) {
+
+                alert("The AI model is not ready. Please wait.");
+
+                return;
+
+            }
+
+            if (!selectedImageURL || !imagePreview.complete ||
+                imagePreview.naturalWidth === 0) {
+
+                alert("Please upload a valid image first.");
+
+                return;
+
+            }
+
+            try {
+
+                analyzeButton.disabled = true;
+
+                analyzeButton.innerHTML =
+                    '<span class="spinner"></span> Analysing Image...';
+
+                setStatus("Analysing your image...", "loading");
+
+                const predictions = await model.predict(imagePreview);
+
+                if (!predictions || predictions.length === 0) {
+                    throw new Error("No predictions were returned.");
+                }
+
+                // Sort predictions from highest to lowest
+                predictions.sort(
+                    (a, b) => b.probability - a.probability
+                );
+
+                // Get highest prediction
+                const bestPrediction = predictions[0];
+
+                const label = bestPrediction.className;
+                const confidence = bestPrediction.probability * 100;
+
+                // Display result
+                predictionLabel.textContent = formatLabel(label);
+
+                confidenceValue.textContent =
+                    confidence.toFixed(2) + "%";
+
+                confidenceBar.style.width =
+                    confidence.toFixed(2) + "%";
+
+                predictionIcon.textContent =
+                    categoryIcons[label] || "🐾";
+
+                predictionMessage.textContent =
+                    confidence >= 70
+                        ? "The model shows a relatively high confidence in this category."
+                        : "The model has lower confidence. Consider checking another photograph.";
+
+                // Show result section
+                emptyResult.style.display = "none";
+                predictionResult.style.display = "block";
+
+                // Display every class probability
+                displayProbabilities(predictions);
+
+                setStatus(
+                    "Image analysis completed successfully.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                console.error("Prediction error:", error);
+
+                setStatus(
+                    "Prediction failed. " + error.message,
+                    "error"
+                );
+
+                alert(
+                    "Unable to analyse image. Check the browser console for details."
+                );
+
+            } finally {
+
+                analyzeButton.disabled = !isModelReady;
+
+                analyzeButton.innerHTML =
+                    '<span>🔍</span> Analyse Wildlife Image';
+
+            }
+
+        }
+
+
+        // Display probabilities
+        function displayProbabilities(predictions) {
+
+            probabilityList.innerHTML = "";
+
+            predictions.forEach(function(item, index) {
+
+                const percentage =
+                    item.probability * 100;
+
+                const row = document.createElement("div");
+
+                row.className = "probability-item";
+
+                const header = document.createElement("div");
+                header.className = "probability-label";
+
+                const name = document.createElement("span");
+                name.textContent = formatLabel(item.className);
+
+                const value = document.createElement("strong");
+                value.textContent = percentage.toFixed(2) + "%";
+
+                header.appendChild(name);
+                header.appendChild(value);
+
+                const track = document.createElement("div");
+                track.className = "probability-track";
+
+                const fill = document.createElement("div");
+                fill.className = "probability-fill";
+
+                fill.style.width = percentage + "%";
+
+                if (index === 0) {
+                    fill.classList.add("top-prediction");
+                }
+
+                track.appendChild(fill);
+
+                row.appendChild(header);
+                row.appendChild(track);
+
+                probabilityList.appendChild(row);
+
+            });
+
+            probabilitySection.style.display = "block";
+
+        }
+
+
+        // Analyse button
+        analyzeButton.addEventListener(
+            "click",
+            predictImage
+        );
+
+
+        // Initialize model
+        loadModel();
+
+    </script>
+
+</body>
+</html>
